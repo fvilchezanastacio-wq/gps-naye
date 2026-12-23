@@ -1,0 +1,31 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'io.twoyi.location.lspatch'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'io.twoyi.location.lspatch'
+        minSdk 28 // LSPatch requiere Android 9 o superior.
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    // Solo para compilar: LSPatch aporta las clases reales. No deben ir dentro del APK.
+    compileOnly project(':xposed-stubs')
+}
